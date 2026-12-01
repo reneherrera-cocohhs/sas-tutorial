@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_import_cli_tutorial",
+  "source_file": "SAS_tutorial1_import.sas",
+  "source_blob_sha": "31e409187b843a245e9ecf712cd4687757c8f567",
+  "source_commit": "c7b76c6d2c35f8c0f5178c52e736a0b57abbd523",
+  "notes": "Tutorial on libname, import, DATA step categorisation, PROC FORMAT/FREQ/UNIVARIATE. Edits: proc import of the xlsx replaced by a 12-row work.cli_data from autoexec.sas; libname path set to .; heart read as sashelp.heart."
+}

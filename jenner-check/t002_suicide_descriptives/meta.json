@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_suicide_descriptives",
+  "source_file": "sas-code-for-today.sas",
+  "source_blob_sha": "1f18bd4516a21a6cc39df91fb1859788f83acb63",
+  "source_commit": "c7b76c6d2c35f8c0f5178c52e736a0b57abbd523",
+  "notes": "Subset + PROC MEANS/BOXPLOT/SGPLOT on decedent age. Edits: proc import of the CSV replaced by a 15-row work.deaths from autoexec.sas; the script is shipped up to and including the histogram."
+}

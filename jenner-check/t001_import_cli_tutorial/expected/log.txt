@@ -1,0 +1,186 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the xlsx file read by proc import in the tutorial: a small weekly CLI table with a numeric column named data */
+5          data work.cli_data;
+6              input week data;
+7              datalines;
+20         ;
+21         run;
+NOTE: DATA WORK.CLI_DATA
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set WORK.CLI_DATA has 12 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22
+23         /*Importing Data - Two most common methods of importing data into SAS are */
+24         /*1. Setting up a SAS library*/
+25         /*2. Using Proc Import*/
+26         /**/
+27
+28         /*A SAS library is used if you already have SAS datasets available. Essentially you just tell SAS where the data is saved*/
+29         /*and the program will pull the data into the SAS system.*/
+30
+31         /*To create a SAS library:*/
+32         /*1. call the libname function*/
+33         /*2. specify the name of the library, must be short 1-8 bytes */
+34         /*3. insert the filepath to the folder where your data is stored*/
+35         /*4. end your code with a ;*/
+36         /**/
+37         /*The name you give your sas library will serve as shortcut for the SAS system to know what folder location to pull data from*/
+38
+39         /*Documentation for creating SAS library via libname*/
+40         /*https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lestmtsglobal/n1nk65k2vsfmxfn1wu17fntzszbp.htm#n00n9d4qhcdledn1d8amdxvj3dhl*/
+41
+42         /*Putting it all together*/
+43
+44         libname downs '.';
+NOTE: Library DOWNS assigned path=..
+45
+46         /* downs is the nickname for path library name, names should be short between 1-8 bytes, downs then appears in explorer active libraries  */
+47         /*  */
+48
+49         /*As you can see creatin a SAS library is very simple. However this is really on useful for bringing in SAS datasets. What if we have*/
+50         /*data in an excel file, or csv file?*/
+51         /**/
+52         /*In these cases, you should use SAS's import procedure, aka proc import*/
+53
+54         /*Detailed information on proc import can he found here:*/
+55         /*https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/proc/n18jyszn33umngn14czw2qfw7thc.htm*/
+56
+57         /* proc import replaced by work.cli_data created in autoexec.sas */
+58
+59
+60         /*When data is imported, it is converted from whatever format to SAS format and stored internally within the SAS temporary work file.*/
+61         /*If we want to save our data as a SAS data file, it is quite simple, we just export the data to our library file via a data step*/
+62
+63         data /*invokes a data step - which is used to create new data from existing data and allows for us to manipulate and change the data if needed*/
+64         downs.cli_week38ish; /*Specifies the name and location the new data will be created*/
+65         set work.cli_data; /*Specifies the existing data the new data should be based on*/
+66         run;
+NOTE: DATA DOWNS.CLI_WEEK38ISH
+
+
+NOTE: There were 12 observations read from the data set WORK.CLI_DATA.
+NOTE: The data set DOWNS.CLI_WEEK38ISH has 12 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+67
+68         /*Check you downloads file to see if a SAS dataset was created!*/
+69
+70         /*To pull this SAS data from your downloads file back into SAS it is quite simple, just use a data step to create a temporary work file in SAS*/
+71
+72         data
+73         work.cli_week38ish;
+74         set downs.cli_week38ish;
+75         run;
+NOTE: DATA WORK.CLI_WEEK38ISH
+
+
+NOTE: There were 12 observations read from the data set DOWNS.CLI_WEEK38ISH.
+NOTE: The data set WORK.CLI_WEEK38ISH has 12 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+76
+77         /*downs.cli_week38ish data is now within SAS's temporary workfile. Working with data stored in the temporary workfile is better for processing and*/
+78         /*speed. If you kept working with the data downs.cli_week38ish it would force SAS to go back and forth between the file on the network and the SAS*/
+79         /*system, writing and rewriting the data. This process is slower, especially when on VPN*/
+80
+81         /*Cool, now lets check our data to see what types of variables it contains*/
+82
+83         proc contents data=work.cli_week38ish varnum;
+84         run;
+NOTE: PROC CONTENTS data=WORK.CLI_WEEK38ISH
+
+85
+86         proc print data=work.cli_week38ish (obs=10); run;
+NOTE: PROC PRINT data=WORK.CLI_WEEK38ISH
+
+NOTE: PROC PRINT completed: 10 observations printed, 2 variables
+
+NOTE: There were 10 observations read from the data set WORK.CLI_WEEK38ISH.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+87
+88         /*Let's code the classifications of Hospitalizations based off the CLI*/
+89
+90         data work.cli_week38ish_v2;
+91         set work.cli_week38ish;
+92
+93         if data = . then CLI_cat = .;
+94         else if data < 5 then CLI_cat = 1;
+95         else if  5 =< data < 10 then CLI_cat = 2;
+96         else if 10 =< data then CLI_cat = 3;
+97
+98         run;
+NOTE: DATA WORK.CLI_WEEK38ISH_V2
+
+
+NOTE: There were 12 observations read from the data set WORK.CLI_WEEK38ISH.
+NOTE: The data set WORK.CLI_WEEK38ISH_V2 has 12 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+99
+100        /*Now let's check the new variable we created and which proportion of our weeks fall into CLI categories 1, 2, or 3.*/
+101        /*We will do this using proc freq*/
+102
+103        proc freq data=work.cli_week38ish_v2;
+104        table CLI_cat / missing;
+105        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+106
+107        /*We can format our numeric CLI_cat values so that when we view them they are a little more descriptive.*/
+108        /*We can do this using proc format*/
+109
+110        proc format ;
+111        value cat_desc
+112        	1 = low
+113        	2 = moderate
+114        	3 = high
+115        	;
+116        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT cat_desc defined (3 ranges).
+117
+118        /*Now we can rerun our proc freq and apply the format so it is a little more informative*/
+119        proc freq data=work.cli_week38ish_v2;
+120        table CLI_cat / missing;
+121        format CLI_cat cat_desc.;
+122        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+123
+124
+125        /*Finally, to highlight some of the analytic capabilities of SAS let's use the heart data from SASHelp to look at some continuous variables*/
+126        /*and the information various SAS procedures can provide*/
+127
+128        proc univariate data=sashelp.heart;
+129        var height weight diastolic systolic;
+130        histogram; *allows us to graphically see the distribution of continuous variables;
+131        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_height.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_weight.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_diastolic.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_systolic.svg
+132
+133        proc freq data=sashelp.heart;
+134        table Chol_Status BP_Status Weight_Status Smoking_Status / missing;
+135        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+136
+137
+138
+139
+140

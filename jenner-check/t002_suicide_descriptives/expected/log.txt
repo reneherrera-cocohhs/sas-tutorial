@@ -1,0 +1,72 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the deaths CSV that proc import reads in the original: same column names, a few made-up rows */
+5          data work.deaths;
+6              length CDC_MANNEROFDEATH_DESC $12;
+7              input CDC_MANNEROFDEATH_DESC $ DECEDENT_YEARS DEATH_BOOK_YEAR;
+8              datalines;
+24         ;
+25         run;
+NOTE: DATA WORK.DEATHS
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: The data set WORK.DEATHS has 15 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         /* read mortality data */
+28         /* PROC IMPORT replaced by work.deaths created in autoexec.sas */
+29
+30         /* view mortality data */
+31         PROC PRINT data=work.deaths;
+32         run;
+NOTE: PROC PRINT data=WORK.DEATHS
+
+NOTE: PROC PRINT completed: 15 observations printed, 3 variables
+
+NOTE: There were 15 observations read from the data set WORK.DEATHS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33
+34         /* subset mortality data to suicide only */
+35         /* variable name is cdc_mannerofdeath_desc */
+36         DATA work.suicide;
+37             SET work.deaths;
+38             IF (CDC_MANNEROFDEATH_DESC = "SUICIDE") THEN OUTPUT;
+39         RUN;
+NOTE: DATA WORK.SUICIDE
+
+
+NOTE: There were 15 observations read from the data set WORK.DEATHS.
+NOTE: The data set WORK.SUICIDE has 12 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41         /* descriptive statistics of decedent_years */
+42         PROC MEANS data = work.suicide n min max mean median;
+43             var DECEDENT_YEARS;
+44         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+45
+46         /* boxplot */
+47         PROC BOXPLOT data = work.suicide;
+48             plot DECEDENT_YEARS*DEATH_BOOK_YEAR;
+49         RUN;
+NOTE: PROC BOXPLOT data=WORK.SUICIDE
+
+NOTE: ODS plot written: ./ods_output/boxplot.svg
+50
+51         /* histogram */
+52         PROC SGPLOT data = work.suicide;
+53             histogram DECEDENT_YEARS;
+54         RUN;
+NOTE: PROC SGPLOT data=WORK.SUICIDE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg

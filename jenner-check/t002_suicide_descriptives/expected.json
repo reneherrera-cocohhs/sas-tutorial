@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T17:36:23.993362Z",
+  "_captured_run_id": "r_ecf5b6baece440698a52070861a1c168",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SUICIDE has 12 observations and 3 variables.",
+    "NOTE: PROC MEANS",
+    "NOTE: PROC BOXPLOT data=WORK.SUICIDE"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

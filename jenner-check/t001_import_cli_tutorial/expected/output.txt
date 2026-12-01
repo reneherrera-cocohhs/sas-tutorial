@@ -1,0 +1,348 @@
+                                                   The Jenner System               17:35 Tuesday, December 1, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.CLI_WEEK38ISH     Observations          12
+                          Member Type          DATA                   Variables             2
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 17:35:58    Deleted Observations  0
+                          Last Modified        12/01/2026 17:35:58    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                               Engine/Host Dependent Information
+
+Filename           /tmp/work/r_5706541a1c8145d79ae5f0a3314d12d7/work/97580dd6-973a-43d6-bcc5-74359eb8fdfb/cli_week38ish.parquet
+Release Created    1.5.132
+Host Created       LINUX
+Inode Number       9373065
+Access Permission  rw-r--r--
+File Size (bytes)  1718
+
+
+                                               Variables in Creation Order
+
+                                              #    Variable    Type    Len
+
+                                              1    week        Num       8
+                                              2    data        Num       8
+
+                                                   The Jenner System               17:35 Tuesday, December 1, 2026     2
+
+                                                  Obs    week    data
+
+                                                    1     30      2.1
+                                                    2     31      3.4
+                                                    3     32      4.9
+                                                    4     33      5.0
+                                                    5     34      6.8
+                                                    6     35      9.9
+                                                    7     36     10.0
+                                                    8     37     12.5
+                                                    9     38       .
+                                                   10     39      8.2
+
+                                                   The Jenner System               17:35 Tuesday, December 1, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              CLI_cat    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    .           1        8.33             1         8.33
+                                    1           4       33.33             5        41.67
+                                    2           4       33.33             9        75.00
+                                    3           3       25.00            12       100.00
+                                                   The Jenner System               17:35 Tuesday, December 1, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             CLI_cat     Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             .                  1        8.33             1         8.33
+                             low                4       33.33             5        41.67
+                             moderate           4       33.33             9        75.00
+                             high               3       25.00            12       100.00
+                                                   The Jenner System               17:35 Tuesday, December 1, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                          Variable:  Height  (Height (inches))
+
+                                                        Moments
+
+                            N                          50    Sum Weights                 50
+                            Mean                    67.44    Sum Observations          3372
+                            Std Deviation      3.77104976    Variance            14.2208163
+                            Skewness           -0.0564139    Kurtosis            -1.1556537
+                            Uncorrected SS       228104.5    Corrected SS            696.82
+                            Coeff Variation     5.5917108    Std Error Mean      0.53330697
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     67.44000     Std Deviation            3.77105
+                                 Median   67.75000     Variance                14.22082
+                                 Mode     68.00000     Range                   13.00000
+                                                       Interquartile Range      6.50000
+
+     Note: The mode displayed is the smallest of 2 modes with a count of 3.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  126.4563    Pr > |t|    <.0001
+                                    Sign           M        25    Pr >= |M|   <.0001
+                                    Signed Rank    S     637.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max       74.00
+                                                99%            74.00
+                                                95%            73.00
+                                                90%            72.50
+                                                75% Q3         70.50
+                                                50% Median     67.75
+                                                25% Q1         64.00
+                                                10%            62.25
+                                                5%             61.50
+                                                1%             61.00
+                                                0% Min         61.00
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                             61.0        36      72.5        50
+                                             61.0        10      73.0        13
+                                             61.5        23      73.0        46
+                                             62.0        45      73.5        35
+                                             62.0        17      74.0        18
+
+
+                                                The UNIVARIATE Procedure
+                                          Variable:  Weight  (Weight (pounds))
+
+                                                        Moments
+
+                            N                          50    Sum Weights                 50
+                            Mean                   173.26    Sum Observations          8663
+                            Std Deviation      24.6649466    Variance            608.359592
+                            Skewness            -0.435779    Kurtosis            -1.1469317
+                            Uncorrected SS        1530761    Corrected SS          29809.62
+                            Coeff Variation    14.2357997    Std Error Mean       3.4881502
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     173.2600     Std Deviation           24.66495
+                                 Median   180.0000     Variance               608.35959
+                                 Mode     195.0000     Range                   82.00000
+                                                       Interquartile Range     45.00000
+
+     Note: The mode displayed is the smallest of 2 modes with a count of 3.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  49.67103    Pr > |t|    <.0001
+                                    Sign           M        25    Pr >= |M|   <.0001
+                                    Signed Rank    S     637.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max       210.0
+                                                99%            210.0
+                                                95%            205.0
+                                                90%            201.0
+                                                75% Q3         195.0
+                                                50% Median     180.0
+                                                25% Q1         150.0
+                                                10%            135.5
+                                                5%             132.0
+                                                1%             128.0
+                                                0% Min         128.0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                              128        33       202        29
+                                              130         7       204        47
+                                              132        26       205        21
+                                              134        48       208        34
+                                              135        15       210        14
+
+
+                                                The UNIVARIATE Procedure
+                                    Variable:  Diastolic  (Diastolic blood pressure)
+
+                                                        Moments
+
+                            N                          50    Sum Weights                 50
+                            Mean                    82.76    Sum Observations          4138
+                            Std Deviation      7.49301716    Variance            56.1453061
+                            Skewness           0.14318099    Kurtosis            -1.1214016
+                            Uncorrected SS         345212    Corrected SS           2751.12
+                            Coeff Variation     9.0539115    Std Error Mean      1.05967265
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     82.76000     Std Deviation            7.49302
+                                 Median   82.00000     Variance                56.14531
+                                 Mode     80.00000     Range                   26.00000
+                                                       Interquartile Range     14.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  78.09959    Pr > |t|    <.0001
+                                    Sign           M        25    Pr >= |M|   <.0001
+                                    Signed Rank    S     637.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max          96
+                                                99%               96
+                                                95%               94
+                                                90%               93
+                                                75% Q3            90
+                                                50% Median        82
+                                                25% Q1            76
+                                                10%               73
+                                                5%                72
+                                                1%                70
+                                                0% Min            70
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               70        33        94        14
+                                               70        15        94        25
+                                               72        48        94        43
+                                               72        26        96         8
+                                               72         7        96        34
+
+
+                                                The UNIVARIATE Procedure
+                                     Variable:  Systolic  (Systolic blood pressure)
+
+                                                        Moments
+
+                            N                          50    Sum Weights                 50
+                            Mean                    136.4    Sum Observations          6820
+                            Std Deviation      14.7744954    Variance            218.285714
+                            Skewness            0.2319842    Kurtosis            -1.2468614
+                            Uncorrected SS         940944    Corrected SS             10696
+                            Coeff Variation    10.8317415    Std Error Mean      2.08942918
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     136.4000     Std Deviation           14.77450
+                                 Median   133.0000     Variance               218.28571
+                                 Mode     128.0000     Range                   50.00000
+                                                       Interquartile Range     26.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  65.28099    Pr > |t|    <.0001
+                                    Sign           M        25    Pr >= |M|   <.0001
+                                    Signed Rank    S     637.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max         162
+                                                99%              162
+                                                95%              160
+                                                90%              157
+                                                75% Q3           150
+                                                50% Median       133
+                                                25% Q1           124
+                                                10%              118
+                                                5%               116
+                                                1%               112
+                                                0% Min           112
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                              112        33       158        14
+                                              114        26       158        43
+                                              116        48       160        25
+                                              116        15       162         8
+                                              118        30       162        34
+
+                                                   The Jenner System               17:35 Tuesday, December 1, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                   Cholesterol status
+
+                                                                    Cumulative    Cumulative
+                            Chol_Status    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Borderline            9       18.00             9        18.00
+                            Desirable            24       48.00            33        66.00
+                            High                 17       34.00            50       100.00
+
+                                                 Blood pressure status
+
+                                                                   Cumulative    Cumulative
+                             BP_Status    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             High               20       40.00            20        40.00
+                             Normal             30       60.00            50       100.00
+
+                                                     Weight status
+
+                                                                     Cumulative    Cumulative
+                           Weight_Status    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Normal                 27       54.00            27        54.00
+                           Overweight             23       46.00            50       100.00
+
+                                                     Smoking status
+
+                                                                      Cumulative    Cumulative
+                          Smoking_Status     Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          Heavy (16-25)            15       30.00            15        30.00
+                          Light (1-5)               5       10.00            20        40.00
+                          Moderate (6-15)           9       18.00            29        58.00
+                          Non-smoker               21       42.00            50       100.00

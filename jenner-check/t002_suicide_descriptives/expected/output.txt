@@ -1,0 +1,43 @@
+                                                   The Jenner System               17:36 Tuesday, December 1, 2026     1
+
+                                                  CDC_                      DEATH_
+                                             MANNEROFDEATH_    DECEDENT_     BOOK_
+                                      Obs         DESC           YEARS       YEAR
+
+                                        1       SUICIDE            19        2021
+                                        2       SUICIDE            24        2021
+                                        3       SUICIDE            25        2021
+                                        4       SUICIDE            33        2021
+                                        5       SUICIDE            44        2021
+                                        6       SUICIDE            47        2021
+                                        7       SUICIDE            52        2021
+                                        8       SUICIDE            61        2021
+                                        9       SUICIDE            65        2021
+                                       10       SUICIDE            71        2021
+                                       11       SUICIDE            38        2021
+                                       12       SUICIDE            29        2021
+                                       13       NATURAL            80        2021
+                                       14       ACCIDENT           35        2021
+                                       15       HOMICIDE           27        2021
+
+                                                   The Jenner System               17:36 Tuesday, December 1, 2026     2
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : DECEDENT_YEARS
+
+                            N         Minimum         Maximum            Mean          Median
+                           ------------------------------------------------------------------
+                           12      19.0000000      71.0000000      42.3333333      41.0000000
+                           ------------------------------------------------------------------
+
+                                                   The Jenner System               17:36 Tuesday, December 1, 2026     3
+
+                                                 The BOXPLOT Procedure
+
+Skeletal Plots for DECEDENT_YEARS
+
+DEATH_BOOK_YEAR       N          Min           Q1       Median           Q3          Max         Mean      Std Dev
+------------------------------------------------------------------------------------------------------------
+2021                 12        19.00        27.00        41.00        56.50        71.00        42.33        17.23
+------------------------------------------------------------------------------------------------------------

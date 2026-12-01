@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T17:36:23.992409Z",
+  "_captured_run_id": "r_5706541a1c8145d79ae5f0a3314d12d7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CLI_WEEK38ISH_V2 has 12 observations and 3 variables.",
+    "NOTE: FORMAT cat_desc defined (3 ranges).",
+    "NOTE: PROC UNIVARIATE"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
